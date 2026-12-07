@@ -52,8 +52,8 @@ function setBackendIndicator(connected) {
     dot.classList.toggle("bg-emerald-500", connected);
     dot.classList.toggle("bg-amber-400", !connected);
     dot.title = connected
-      ? "Tersinkronisasi dengan Backend SQLite"
-      : "Mode Lokal (Backend tidak terhubung)";
+      ? "Tersinkronisasi dengan Firebase"
+      : "Mode Lokal (Firebase tidak terhubung)";
   });
 }
 
@@ -433,9 +433,7 @@ function renderStage1(portfolio) {
       <!-- Card 1: Komponen Biaya -->
       <section class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-5">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-sm" aria-hidden="true">🧴</span>
-            <span>Komponen Biaya</span>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">            <span>Komponen Biaya</span>
           </h2>
           <button
             type="button"
@@ -502,9 +500,7 @@ function renderStage1(portfolio) {
       <!-- Card 2: Biaya Produksi (BOP Air) -->
       <section class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-sm" aria-hidden="true">💧</span>
-            <span>Biaya Produksi</span>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">            <span>Biaya Produksi</span>
           </h2>
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold text-brand-primary">
@@ -733,16 +729,12 @@ function renderStage2(portfolio) {
                       <div>
                         <span class="block text-[11px] font-medium text-slate-500">Konsumsi Listrik</span>
                         <span class="mt-1 block text-base font-bold text-slate-900">${fmt(kwh, 2)} kWh</span>
-                      </div>
-                      <span class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-base" aria-hidden="true">🔌</span>
-                    </div>
+                      </div>                    </div>
                     <div class="bg-white border border-slate-200/70 rounded-xl p-3.5 flex items-center justify-between gap-3">
                       <div>
                         <span class="block text-[11px] font-medium text-slate-500">Biaya Listrik per Unit</span>
                         <span class="mt-1 block text-base font-bold text-slate-900">${rpCompact(costPerUnit)}</span>
-                      </div>
-                      <span class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-base" aria-hidden="true">💡</span>
-                    </div>
+                      </div>                    </div>
                   </div>
                 </div>
               </div>
@@ -786,9 +778,7 @@ function renderStage3(portfolio) {
         <!-- Komponen Biaya -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-sm" aria-hidden="true">🧵</span>
-              <span>Komponen Biaya</span>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">              <span>Komponen Biaya</span>
             </h2>
             <div class="flex items-center gap-2">
               <button
@@ -856,9 +846,7 @@ function renderStage3(portfolio) {
         <!-- Biaya Tenaga Kerja -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200/80 flex items-center justify-center text-sm" aria-hidden="true">👷</span>
-              <span>Biaya Tenaga Kerja</span>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">              <span>Biaya Tenaga Kerja</span>
             </h2>
             <div class="flex items-center gap-2">
               <button
@@ -990,15 +978,6 @@ function renderStage4(portfolio) {
   const materials = calc.traditional.materialRows.filter((m) => m.poolId === poolId);
   const totalFinishing = materials.reduce((s, m) => s + m.exactCost, 0);
 
-  const finishingIcon = (name = "") => {
-    const lower = name.toLowerCase();
-    if (lower.includes("kain")) return "🧶";
-    if (lower.includes("pegangan")) return "👜";
-    if (lower.includes("resleting")) return "🗜️";
-    if (lower.includes("kancing")) return "🔘";
-    return "🧩";
-  };
-
   return `
     <div class="p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-5">
       <!-- Breadcrumb & Header with Stage Asset -->
@@ -1018,9 +997,7 @@ function renderStage4(portfolio) {
       <!-- Main Card -->
       <section class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-sm" aria-hidden="true">👜</span>
-            <span>Komponen Biaya</span>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">            <span>Komponen Biaya</span>
           </h2>
           <div class="flex items-center gap-2">
             <button
@@ -1048,7 +1025,6 @@ function renderStage4(portfolio) {
         (m, idx) => `
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
               <div class="sm:col-span-8 flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-base shrink-0" aria-hidden="true">${finishingIcon(m.name)}</span>
                 <input
                   type="text"
                   aria-label="Nama Bahan Baku"
@@ -1164,9 +1140,7 @@ function renderPricingPage(portfolio) {
             </p>
           </div>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 shadow-2xs self-start md:self-auto">
-          <span aria-hidden="true">👜</span>
-          <span>Produk: <strong class="text-slate-900">${esc(product.name)}</strong></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 shadow-2xs self-start md:self-auto">          <span>Produk: <strong class="text-slate-900">${esc(product.name)}</strong></span>
         </div>
       </div>
 
@@ -1174,9 +1148,7 @@ function renderPricingPage(portfolio) {
       <section class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span aria-hidden="true">🧮</span>
-              <span>Ringkasan HPP Terintegrasi</span>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">              <span>Ringkasan HPP Terintegrasi</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
               Akumulasi biaya per unit ${unit} dari 4 tahap produksi sebelumnya (Metode Activity-Based Costing).
@@ -1209,9 +1181,7 @@ function renderPricingPage(portfolio) {
 
           <div class="col-span-2 lg:col-span-1 bg-[#046A38] text-white rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
             <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-              <span>TOTAL HPP (ABC)</span>
-              <span class="text-sm leading-none" aria-hidden="true">💎</span>
-            </div>
+              <span>TOTAL HPP (ABC)</span>            </div>
             <div class="text-xs font-medium text-emerald-100 mt-1.5">Total HPP per Tas</div>
             <div class="text-xl font-bold text-white mt-2.5">${rpCompact(calc.abc.totalPerUnitRounded)}</div>
           </div>
@@ -1223,9 +1193,7 @@ function renderPricingPage(portfolio) {
         <!-- Left: Pengaturan Target Keuntungan -->
         <section class="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-5">
           <div>
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span aria-hidden="true">🎯</span>
-              <span>Pengaturan Target Keuntungan</span>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">              <span>Pengaturan Target Keuntungan</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
               Sesuaikan metode penetapan harga dan persentase target keuntungan.
@@ -1369,9 +1337,7 @@ function renderPricingPage(portfolio) {
         <section class="lg:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                <span aria-hidden="true">💰</span>
-                <span>REKOMENDASI HARGA JUAL</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">                <span>REKOMENDASI HARGA JUAL</span>
               </span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${toneBadge}">
                 ${esc(calc.healthStatus)}
@@ -1433,9 +1399,7 @@ function renderPricingPage(portfolio) {
       <!-- Rekapitulasi -->
       <section class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-5">
         <div>
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span aria-hidden="true">📊</span>
-            <span>Rekapitulasi</span>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">            <span>Rekapitulasi</span>
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Simulasi penginputan jumlah ${unit} per bulan beserta rincian biaya 4 tahap produksi, target laba, dan titik impas (BEP).
@@ -1636,17 +1600,15 @@ function renderCatalogSection() {
     <section id="katalog" class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span aria-hidden="true">🗂️</span>
-            <span>Katalog Harga Tersimpan (${catalogItems.length})</span>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">            <span>Katalog Harga Tersimpan (${catalogItems.length})</span>
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Setiap klik <strong>Simpan Harga &amp; Masukkan ke Katalog</strong> menyimpan satu catatan HPP dan harga jual.
           </p>
         </div>
-        <a href="/api/export/csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+        <button type="button" id="btn-export-csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
           Unduh Ringkasan CSV
-        </a>
+        </button>
       </div>
 
       ${catalogItems.length === 0
@@ -1726,7 +1688,7 @@ function renderDrawer() {
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Profil Pengelola &amp; Unit RCRAFT</h3>
           <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full ${backendConnected ? "bg-emerald-100 text-brand-primary" : "bg-amber-100 text-amber-800"}">
-            ${backendConnected ? "Backend SQLite Aktif" : "Mode Lokal"}
+            ${backendConnected ? "Firebase Aktif" : "Mode Lokal"}
           </span>
         </div>
         <div>
@@ -1874,6 +1836,93 @@ document.addEventListener("click", (e) => {
 const pageBody = document.getElementById("page-body");
 
 pageBody.addEventListener("click", async (e) => {
+  if (e.target.closest("#btn-export-csv")) {
+    const portfolio = calculatePortfolio(state);
+    const { product, calc } = portfolio.activeEntry;
+    const csvCell = (val) => {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return /[";\r\n]/.test(s) ? `"${s}"` : s;
+    };
+    const csvRow = (cols) => cols.map(csvCell).join(";");
+    const fmtRp = (n) => `Rp ${Math.round(Number(n) || 0).toLocaleString("id-ID")}`;
+    const exportDate = new Date().toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const pricingLabel =
+      product.pricing.pricingModel === "value_based"
+        ? "Value-Based Pricing"
+        : `Cost-Plus Pricing (Margin ${product.pricing.marginPercent}%)`;
+
+    const rows = [
+      csvRow(["LAPORAN HPP & SIMULASI HARGA JUAL UMKM (RCRAFT)"]),
+      csvRow(["Nama Usaha", state.business?.unitName || "RCRAFT"]),
+      csvRow(["Produk", `${product.name} (${product.sku || "TTB-001"})`]),
+      csvRow(["Kapasitas Produksi", `${calc.monthlyUnits} ${product.unitName}/bulan`]),
+      csvRow(["Simulasi Penjualan", `${calc.soldUnits} ${product.unitName}/bulan`]),
+      csvRow(["Tanggal Ekspor", exportDate]),
+      "",
+      csvRow(["1. RINCIAN KOMPONEN BIAYA PER TAHAP (ABC)"]),
+      csvRow(["Tahap", "Kategori", "Komponen Biaya", "Biaya Per Unit (Rp)", "Total Kapasitas Bulanan (Rp)"]),
+      ...calc.abc.activityRows.flatMap((pool, idx) =>
+        (pool.components || []).map((comp) =>
+          csvRow([
+            `Tahap ${idx + 1}: ${pool.name}`,
+            comp.type,
+            comp.name,
+            Math.round(comp.costPerUnit),
+            Math.round(comp.monthlyCost),
+          ])
+        )
+      ),
+      "",
+      csvRow(["2. REKAPITULASI HPP PER TAHAP PRODUKSI"]),
+      csvRow(["Tahap", "Nama Aktivitas", "Biaya Per Unit (Rp)", `Simulasi ${calc.soldUnits} ${product.unitName}/bln (Rp)`]),
+      ...calc.profitPlan.stageBreakdown.map((s) =>
+        csvRow([`Tahap ${s.stepNumber}`, s.name, Math.round(s.costPerUnit), Math.round(s.simulatedTotal)])
+      ),
+      csvRow(["TOTAL", "HPP Metode ABC", calc.abc.totalPerUnitRounded, Math.round(calc.profitPlan.monthlyHppTotal)]),
+      csvRow(["PEMBANDING", "HPP Metode Tradisional", Math.round(calc.traditional.totalPerUnit), Math.round(calc.traditional.totalPerUnit * calc.soldUnits)]),
+      "",
+      csvRow(["3. PENETAPAN HARGA JUAL & SIMULASI LABA / BEP"]),
+      csvRow(["Indikator", "Keterangan", "Nilai"]),
+      csvRow(["Model Harga Aktif", pricingLabel, fmtRp(calc.pricing.activeSellingPrice)]),
+      csvRow(["Laba Kotor per Unit", `Margin ${(calc.pricing.activeGrossMarginRatio * 100).toFixed(1)}%`, fmtRp(calc.pricing.activeNetProfitPerUnit)]),
+      csvRow(["Biaya Tetap Bulanan", "Fixed cost operasional", fmtRp(calc.profitPlan.fixedCost)]),
+      csvRow([
+        "Titik Impas (BEP)",
+        calc.profitPlan.bepUnits !== null ? `${calc.profitPlan.bepUnits} ${product.unitName}/bulan` : "Belum tercapai",
+        calc.profitPlan.bepRevenue !== null ? fmtRp(calc.profitPlan.bepRevenue) : "-",
+      ]),
+      csvRow([
+        "Target Penjualan Laba",
+        calc.profitPlan.targetSalesUnits !== null
+          ? `Untuk target laba ${fmtRp(calc.profitPlan.targetProfit)}`
+          : "-",
+        calc.profitPlan.targetSalesUnits !== null ? `${calc.profitPlan.targetSalesUnits} ${product.unitName}/bulan` : "-",
+      ]),
+      csvRow(["Proyeksi Omzet Bulanan", `${calc.soldUnits} ${product.unitName} terjual`, fmtRp(calc.profitPlan.monthlyRevenue)]),
+      csvRow(["Proyeksi Total HPP Bulanan", "Akumulasi HPP ABC", fmtRp(calc.profitPlan.monthlyHppTotal)]),
+      csvRow(["Proyeksi Laba Bersih Bulanan", "Omzet - HPP - Biaya Tetap", fmtRp(calc.profitPlan.monthlyNetProfit)]),
+    ];
+
+    const csvContent = "\uFEFF" + rows.join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rcraft-laporan-hpp-${product.sku || "produk"}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Laporan CSV berhasil diunduh.");
+    return;
+  }
+
   const routeJump = e.target.closest("[data-route-jump]");
   if (routeJump) {
     goToRoute(routeJump.dataset.routeJump);
@@ -2244,8 +2293,40 @@ document.addEventListener("focusout", (e) => {
   if (empty && n !== 0) t.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
+/* ---------------- SPLASH SCREEN ---------------- */
+function initSplashScreen() {
+  const splash = document.getElementById("splash-screen");
+  const startBtns = document.querySelectorAll("[data-splash-start], #btn-start-app");
+  if (!splash || startBtns.length === 0) return;
+
+  const dismissSplash = (route) => {
+    if (route) goToRoute(route);
+    if (splash.classList.contains("is-leaving")) return;
+    splash.classList.add("is-leaving");
+    document.body.classList.remove("overflow-y-hidden");
+    window.setTimeout(() => {
+      splash.remove();
+    }, 360);
+  };
+
+  startBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const route = btn.getAttribute("data-splash-route");
+      dismissSplash(route);
+    })
+  );
+
+  const nav = document.getElementById("landing-nav");
+  if (nav) {
+    splash.addEventListener("scroll", () => {
+      nav.classList.toggle("is-scrolled", splash.scrollTop > 24);
+    });
+  }
+}
+
 /* ---------------- BOOTSTRAP ---------------- */
 async function boot() {
+  initSplashScreen();
   if (!location.hash) history.replaceState(null, "", hashFor("beranda"));
   const initial = parseHash();
   activePage = initial.page;

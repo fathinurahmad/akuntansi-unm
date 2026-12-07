@@ -4,7 +4,7 @@
   --primary-soft: #ecfdf5;
   --text-muted: #64748b;
   --danger: #dc2626;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -261,4 +261,29 @@ button,
 input,
 select {
   touch-action: manipulation;
+}
+
+/* Splash Screen (Inter + Mintlify Design Tokens) */
+.splash-screen {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.splash-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-card {
+  animation: splashFadeUp 0.3s ease-out both;
+}
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

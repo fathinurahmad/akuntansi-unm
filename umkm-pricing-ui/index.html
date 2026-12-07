@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -16,8 +16,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-            display: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
@@ -41,7 +41,88 @@
   </script>
   <link rel="stylesheet" href="./src/styles.css" />
 </head>
-<body class="bg-[#f6f8fa] text-slate-800 font-sans antialiased min-h-screen overflow-x-hidden">
+<body class="bg-[#f6f8fa] text-slate-800 font-sans antialiased min-h-screen overflow-x-hidden overflow-y-hidden">
+  <!-- Splash Screen -->
+  <section
+    id="splash-screen"
+    aria-label="Selamat datang di RCRAFT"
+    class="splash-screen fixed inset-0 z-[60] bg-[#0b3b49] flex flex-col justify-between p-6 sm:p-10 overflow-hidden"
+  >
+    <img
+      src="./assets/hero-clouds.jpg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/20 to-slate-950/45"
+    ></div>
+
+    <!-- Top Brand Header (Logo di kiri atas, tidak menumpuk di tengah) -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between">
+      <div class="inline-flex items-center gap-2.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 pl-1.5 pr-4 py-1.5">
+        <img
+          src="./assets/rcraft-logo.jpg"
+          alt="Logo RCRAFT"
+          class="h-7 w-7 object-contain rounded-full bg-white p-0.5"
+        />
+        <span class="text-sm font-semibold tracking-[-0.01em] text-white">RCRAFT</span>
+      </div>
+
+      <span class="hidden sm:inline-flex items-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-xs font-medium text-white/90">
+        SKU TTB-001 &bull; UMKM
+      </span>
+    </header>
+
+    <!-- Center Hero Content -->
+    <div class="splash-card relative z-10 w-full max-w-2xl mx-auto text-center my-auto">
+      <span class="inline-flex items-center gap-2 rounded-full bg-slate-950/30 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium text-white/90">
+        Activity-Based Costing &bull; 4 Tahap Produksi
+      </span>
+
+      <h1 class="mt-5 text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.12] text-white drop-shadow-sm">
+        Kalkulator HPP &amp; Harga Jual UMKM
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base text-white/85 max-w-lg mx-auto leading-relaxed">
+        Hitung biaya produksi secara akurat, tentukan strategi harga jual terbaik, dan simulasikan titik impas (BEP) dalam satu sistem.
+      </p>
+
+      <div class="mt-8 flex justify-center">
+        <button
+          id="btn-start-app"
+          type="button"
+          data-splash-start
+          class="group min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 active:scale-[0.98] text-white text-sm sm:text-[15px] font-medium px-8 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.2)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+        >
+          <span>Masuk ke Sistem</span>
+          <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Glass Info Strip -->
+    <footer class="relative z-10 w-full max-w-3xl mx-auto">
+      <div class="grid grid-cols-3 gap-2 sm:gap-4 rounded-2xl bg-slate-950/25 backdrop-blur-md border border-white/15 px-4 py-3 text-center text-white/90">
+        <div>
+          <p class="text-[11px] sm:text-xs font-semibold">4 Tahap ABC</p>
+          <p class="text-[10px] sm:text-[11px] text-white/70 hidden sm:block">Pencucian &ndash; Finishing</p>
+        </div>
+        <div class="border-x border-white/15">
+          <p class="text-[11px] sm:text-xs font-semibold">Cost-Plus &amp; Value</p>
+          <p class="text-[10px] sm:text-[11px] text-white/70 hidden sm:block">Penentuan harga jual</p>
+        </div>
+        <div>
+          <p class="text-[11px] sm:text-xs font-semibold">Simulasi BEP</p>
+          <p class="text-[10px] sm:text-[11px] text-white/70 hidden sm:block">Proyeksi laba bulanan</p>
+        </div>
+      </div>
+    </footer>
+  </section>
+
   <div id="app-shell" class="app-shell min-h-screen w-full lg:flex">
     <!--
       Sidebar (desktop >= 1024px): brand, menu, ringkasan HPP, akun.
@@ -98,7 +179,7 @@
         >
           <span class="relative shrink-0">
             <span id="user-avatar-initials" class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center">AR</span>
-            <span data-sync-dot title="Tersinkronisasi dengan Backend SQLite" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white bg-emerald-500"></span>
+            <span data-sync-dot title="Tersinkronisasi dengan Firebase" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white bg-emerald-500"></span>
           </span>
           <span class="leading-tight min-w-0">
             <span id="label-owner-name" class="block text-xs font-bold text-slate-900 truncate">ADMIN RCRAFT</span>
