@@ -1,4 +1,4 @@
-import { createDefaultState } from "./data.js";
+import { createEmptyState } from "./data.js";
 import { calculatePortfolio, safeNumber } from "./calculator.js";
 import {
   clearBackendLogs,
@@ -10,7 +10,7 @@ import {
   saveStageState,
 } from "./api.js";
 
-const STORAGE_KEY = "rcraft_abc_v4_fallback";
+const STORAGE_KEY = "rcraft_abc_v5_empty";
 
 let state = loadFallbackState();
 let catalogItems = [];
@@ -35,7 +35,14 @@ function loadFallbackState() {
   } catch {
     // ignore
   }
-  return createDefaultState();
+  return createEmptyState();
+}
+
+function buildClearedState(current) {
+  const empty = createEmptyState();
+  if (current?.business) empty.business = { ...current.business };
+  if (Array.isArray(current?.activityLogs)) empty.activityLogs = [...current.activityLogs];
+  return empty;
 }
 
 function persistLocalFallback() {
@@ -2069,7 +2076,7 @@ pageBody.addEventListener("click", async (e) => {
     return;
   }
 
-  // Satu tombol: simpan & terapkan harga, lalu masukkan snapshot ke katalog
+  // Satu tombol: simpan & terapkan harga, masukkan snapshot ke katalog, lalu kosongkan form untuk input baru
   if (e.target.closest("#btn-save-to-catalog")) {
     const p = getActiveProduct();
     persistLocalFallback();
@@ -2078,9 +2085,17 @@ pageBody.addEventListener("click", async (e) => {
       const res = await saveCatalogSnapshot(p.id, state);
       catalogItems = res.catalog || catalogItems;
       if (res.logs) state.activityLogs = res.logs;
+      const cleared = buildClearedState(state);
+      const savedEmpty = await saveFullState(
+        cleared,
+        "Mengosongkan form untuk input produk baru",
+        "Katalog"
+      );
+      state = savedEmpty?.state || cleared;
+      persistLocalFallback();
       setBackendIndicator(true);
       render();
-      showToast(`${p.name} disimpan ke Katalog!`);
+      showToast(`${p.name} disimpan ke Katalog! Form dikosongkan untuk input baru.`);
     } catch {
       setBackendIndicator(false);
       const calc = calculatePortfolio(state).activeEntry.calc;
@@ -2096,8 +2111,10 @@ pageBody.addEventListener("click", async (e) => {
         pricingModel: p.pricing?.pricingModel || "cost_plus",
         savedAt: new Date().toISOString(),
       });
+      state = buildClearedState(state);
+      logLocalActivity("Menyimpan ke Katalog & mengosongkan form", "Katalog");
       render();
-      showToast(`${p.name} disimpan ke Katalog (Lokal)!`);
+      showToast(`${p.name} disimpan ke Katalog (Lokal)! Form dikosongkan.`);
     }
   }
 });
@@ -2216,14 +2233,14 @@ drawerBackdrop?.addEventListener("click", async (e) => {
       state = res.state;
       setBackendIndicator(true);
     } catch {
-      state = createDefaultState();
+      state = createEmptyState();
       setBackendIndicator(false);
     }
     persistLocalFallback();
     drawerMode = null;
     render();
     renderDrawer();
-    showToast("Data awal Tas Tutup Botol Upcycled dikembalikan.");
+    showToast("Semua input dikembalikan ke kosong (0).");
     return;
   }
 

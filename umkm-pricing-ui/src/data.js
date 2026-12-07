@@ -236,3 +236,63 @@ export function createDefaultState() {
     ],
   };
 }
+
+/**
+ * State kosong (semua nominal biaya, harga, dan target dimulai dari 0)
+ * untuk input baru, reset data, maupun setelah menyimpan ke katalog.
+ */
+export function createEmptyState() {
+  const base = createDefaultState();
+  base.activityLogs = [
+    {
+      id: "log-init",
+      timestamp: new Date().toISOString(),
+      actor: base.business?.ownerName || "ADMIN RCRAFT",
+      action: "Membuka form kosong siap isi",
+      module: "Sistem",
+    },
+  ];
+  base.costPools = base.costPools.map((pool) => ({
+    ...pool,
+    monthlyBudget: 0,
+  }));
+  base.products = base.products.map((prod) => ({
+    ...prod,
+    batchSize: 1,
+    monthlySoldUnits: 1,
+    materials: prod.materials.map((m) => ({
+      ...m,
+      purchasePrice: 0,
+    })),
+    labor: prod.labor.map((l) => ({
+      ...l,
+      workerCount: 1,
+      rate: 0,
+      workAmountPerUnit: 1,
+    })),
+    overheads: prod.overheads.map((o) => ({
+      ...o,
+      watt: 0,
+      hoursPerUnit: 0,
+      ratePerKwh: 0,
+      usageVolume: 0,
+      monthlyBill: 0,
+    })),
+    pricing: {
+      ...prod.pricing,
+      marginPercent: 0,
+      channelFeePercent: 0,
+      valueBasedCustomBase: 0,
+      valueAddFactors: prod.pricing.valueAddFactors.map((f) => ({
+        ...f,
+        enabled: false,
+      })),
+    },
+    profitPlan: {
+      monthlyFixedCost: 0,
+      monthlyTargetProfit: 0,
+      simulationVolumes: [1],
+    },
+  }));
+  return base;
+}

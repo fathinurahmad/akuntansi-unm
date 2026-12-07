@@ -16,7 +16,7 @@ import {
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 import { db } from "./firebase.js";
-import { createDefaultState } from "./data.js";
+import { createEmptyState } from "./data.js";
 import { calculateProduct } from "./calculator.js";
 
 const STATE_COLLECTION = "rcraft_state";
@@ -88,7 +88,7 @@ async function ensureSeeded() {
     return snap.data();
   }
 
-  const seed = createDefaultState();
+  const seed = createEmptyState();
   const now = new Date().toISOString();
   const { activityLogs, ...coreState } = seed;
   await setDoc(stateRef, { state: coreState, updatedAt: now });
@@ -109,7 +109,7 @@ async function ensureSeeded() {
 
 export async function fetchInitialState() {
   const docData = await ensureSeeded();
-  const state = normalizeState(docData.state || createDefaultState());
+  const state = normalizeState(docData.state || createEmptyState());
   const [logs, catalog] = await Promise.all([getLogs(50), getCatalog()]);
   state.activityLogs = logs;
   state.updatedAt = docData.updatedAt || new Date().toISOString();
@@ -205,7 +205,7 @@ export async function clearBackendLogs() {
 }
 
 export async function resetBackendState() {
-  const seed = createDefaultState();
+  const seed = createEmptyState();
   const now = new Date().toISOString();
   const { activityLogs, ...coreState } = seed;
 
